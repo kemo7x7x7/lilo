@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HeartLink — Valentine</title>
+    <style>
+        :root {
+            --bg-color: #1a1228;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --accent-pink: #ff4d94;
+            --accent-blue: #00d4ff;
+            --text-color: #ffffff;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background-image: radial-gradient(circle at top right, #3d1a4a, transparent), 
+                              radial-gradient(circle at bottom left, #1a2a4a, transparent);
+            min-height: 100vh;
+        }
+
+        /* شاشة الدخول */
+        #login-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            width: 80%;
+            max-width: 350px;
+        }
+
+        input[type="password"] {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            color: white;
+            text-align: center;
+            width: 90%;
+            margin: 20px 0;
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(90deg, #ff4d94, #702283);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+        }
+
+        /* المحتوى الرئيسي */
+        #main-content {
+            display: none;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .header { text-align: center; margin-bottom: 30px; }
+        .header h1 { font-size: 1.2rem; color: #bbb; }
+        
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .counter-box {
+            background: var(--card-bg);
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .counter-box span { display: block; font-size: 1.5rem; font-weight: bold; }
+        .counter-box label { font-size: 0.8rem; color: #aaa; }
+
+        .image-card {
+            width: 100%;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .image-card img { width: 100%; display: block; }
+
+        .love-msg-btn {
+            background: rgba(255, 77, 148, 0.2);
+            color: var(--accent-pink);
+            border: 1px solid var(--accent-pink);
+            padding: 15px;
+            border-radius: 15px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .hidden-message {
+            display: none;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 15px;
+            line-height: 1.8;
+            font-size: 0.95rem;
+            white-space: pre-line;
+            border-right: 4px solid var(--accent-pink);
+        }
+
+        audio { width: 100%; margin: 20px 0; border-radius: 10px; opacity: 0.5; }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-hearts" id="hearts"></div>
+
+    <div id="login-screen">
+        <div class="login-card">
+            <h2 style="color: var(--accent-blue)">اكتب الباسورد ي ليلو ❤️</h2>
+            <p>جاهزة يروحي 💞</p>
+            <input type="password" id="passInput" placeholder="اكتبي الباسورد يـ❤️">
+            <button class="btn" onclick="checkPass()">دوسي هنا لفتح قلبي ←</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        <div class="header">
+            <h3>HeartLink — Valentine</h3>
+            <p style="color: var(--accent-blue)">بداية حكاياتنا 😍❤️</p>
+        </div>
+
+        <div class="counter-grid">
+            <div class="counter-box"><span id="years">0</span><label>سنين</label></div>
+            <div class="counter-box"><span id="months">0</span><label>شهور</label></div>
+            <div class="counter-box"><span id="days">0</span><label>أيام</label></div>
+            <div class="counter-box"><span id="hours">0</span><label>ساعات</label></div>
+            <div class="counter-box"><span id="minutes">0</span><label>دقائق</label></div>
+            <div class="counter-box"><span id="seconds">0</span><label>ثواني</label></div>
+        </div>
+
+        <p style="text-align: center; color: var(--accent-pink)">بحبك انتي وبس 💗</p>
+
+        <audio controls autoplay loop>
+            <source src="https://serv2.albumaty.com/up/upload/3yXJXOir33/Kadaba-Karim-Osama-%D9%83%D8%AF%D8%A7%D8%A8%D8%A9-%D9%83%D8%B1%D9%8A%D9%85-%D8%A3%D8%B3%D8%A7%D9%85%D8%A9.mp3" type="audio/mpeg">
+        </audio>
+
+        <div class="image-card"><img src="https://i.ibb.co/tTC3dZXz/181f82e164a048598dcee49265796321.jpg" alt="1"></div>
+        <div class="image-card"><img src="https://i.ibb.co/ccTK361T/Screenshot.png" alt="2"></div>
+        <div class="image-card"><img src="https://i.ibb.co/ccFm0kQj/3f8b39ece0df4be6af78618c8f2b815b.jpg" alt="3"></div>
+        <div class="image-card"><img src="https://i.ibb.co/BK3gbYyR/a9f1ea4c-cf63-40d2-9243-a966c0af431a.jpg" alt="4"></div>
+        <div class="image-card"><img src="https://i.ibb.co/FkmCYzpR/Screenshot.png" alt="5"></div>
+        <div class="image-card"><img src="https://i.ibb.co/m54LzMLB/Screenshot.png" alt="6"></div>
+        <div class="image-card"><img src="https://i.ibb.co/XxkDQ13R/Screenshot.png" alt="7"></div>
+        <div class="image-card"><img src="https://i.ibb.co/6JJsqq8g/Screenshot.png" alt="8"></div>
+        <div class="image-card"><img src="https://i.ibb.co/27VzfDVm/Screenshot.png" alt="9"></div>
+        <div class="image-card"><img src="https://i.ibb.co/rRThRgzR/Screenshot.png" alt="10"></div>
+
+        <button class="love-msg-btn" onclick="toggleMsg()">دوسي هنا يـ ليلو لرسالة الحب الخاصة بيكي 😉✨</button>
+        
+        <div id="loveMessage" class="hidden-message">
+            عاوز اقولك ي ليلو انك اطيب حد قابلتو ف حياتييي ونفسي انك تتعلاجي تبق كويسه و اسف ان كلامي متلغط ي ليلو بس عشان اول مرا اكتبلك مسظج واسف برضو اني بقالييييي فتره كبيره اوووووي م بكلمككككك بس غصب عني واللهومشاكلي كترت اوي بس معلش عاوز اقووووولك انيييييي احبككككككك امووووووت ونفسي تبق فرحانننننه م كل اكس ابن وسخه يفكر يعمل حاجه يرتبط بصحبتك او اي حاجه تزعلي عاوزك تمشي مبدأ الل بعنا خسر دلعناااا 😂😂 وابوس ايدك اهتمي بنفسككك ي ليلو حياتككك م لعبه ف ايدك ولا ولد بتتتسلي بيه صحتك اهم من اي حاجه فالدنيا واحب اقولككككككم انيييي بحبككككككم اوي ي احلاااا ليلوووو فالدنيا 🎀💗💗💗💗🎀♥️
+        </div>
+
+        <p style="text-align: center; padding: 40px; color: #555;">كل يوم معاكي عيد 💍</p>
+    </div>
+
+    <script>
+        function checkPass() {
+            const pass = document.getElementById('passInput').value;
+            if(pass === "LILO") {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+                startCounter();
+            } else {
+                alert("الباسورد غلط يروحي، حاولي تاني ❤️");
+            }
+        }
+
+        function toggleMsg() {
+            const msg = document.getElementById('loveMessage');
+            msg.style.display = msg.style.display === 'block' ? 'none' : 'block';
+            msg.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startCounter() {
+            const startDate = new Date("2025-12-22T17:36:00").getTime();
+
+            setInterval(() => {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+
+                const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+                const months = Math.floor((diff % (1000 * 60 * 60 * 24 * 365)) / (1000 * 60 * 60 * 24 * 30));
+                const days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30)) / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('years').innerText = years;
+                document.getElementById('months').innerText = months;
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours;
+                document.getElementById('minutes').innerText = minutes;
+                document.getElementById('seconds').innerText = seconds;
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
